@@ -10,13 +10,14 @@
         android:id="@+id/splash_icon"
         android:layout_width="120dp"
         android:layout_height="120dp"
-        android:src="@mipmap/ic_launcher_round"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/app_icon"
         app:layout_constraintBottom_toTopOf="@+id/splash_title"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="packed"
-        android:contentDescription="@string/app_name" />
+        tools:ignore="ImageContrastCheck" />
 
     <TextView
         android:id="@+id/splash_title"

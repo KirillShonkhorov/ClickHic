@@ -1,5 +1,7 @@
 package com.example.clickhic;
 
+import androidx.annotation.NonNull;
+
 import org.json.JSONObject;
 
 import java.io.IOException;
@@ -19,47 +21,42 @@ public class GoogleSheetsSender {
         void onFailure(Exception e);
     }
 
-    private static final String WEB_APP_URL =
-            "https://script.google.com/macros/s/AKfycbw0btq2J6CKmN6ggxN6e1_5gTVifl9oo-qaEp1H1g4PIAHv3uu2MAWYIdwegLaOJFc39Q/exec";
-
     private static final MediaType JSON
             = MediaType.parse("application/json; charset=utf-8");
 
     private final OkHttpClient client = new OkHttpClient();
 
-    public void sendData(JSONObject json, SenderCallback callback) {
+    public void sendData(String webAppUrl, JSONObject json, SenderCallback callback) {
+        if (webAppUrl == null || webAppUrl.isEmpty()) {
+            if (callback != null) {
+                callback.onFailure(new IOException("URL скрипта не настроен"));
+            }
+            return;
+        }
+
         RequestBody body = RequestBody.create(json.toString(), JSON);
 
         Request request = new Request.Builder()
-                .url(WEB_APP_URL)
+                .url(webAppUrl)
                 .post(body)
-                .addHeader("Content-Type", "application/json")
                 .build();
 
-        System.out.println(request);
-        System.out.println(request.url());
-        System.out.println(request.body());
-        System.out.println(request.headers());
-
-
         client.newCall(request).enqueue(new Callback() {
-
             @Override
-            public void onFailure(Call call, IOException e) {
+            public void onFailure(@NonNull Call call, @NonNull IOException e) {
                 if (callback != null) {
                     callback.onFailure(e);
                 }
             }
 
             @Override
-            public void onResponse(Call call, Response response) throws IOException {
+            public void onResponse(@NonNull Call call, @NonNull Response response) {
                 if (response.isSuccessful()) {
                     if (callback != null) {
                         callback.onSuccess();
                     }
                 } else {
                     if (callback != null) {
-                        System.out.println(response);
                         callback.onFailure(new IOException("Unexpected code " + response));
                     }
                 }

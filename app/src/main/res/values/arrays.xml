@@ -1,0 +1,7 @@
+<resources>
+    <string-array name="theme_options">
+        <item>Светлая</item>
+        <item>Тёмная</item>
+        <item>Системная</item>
+    </string-array>
+</resources>

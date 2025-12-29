@@ -6,17 +6,6 @@
     android:layout_height="match_parent"
     tools:context=".LoginActivity">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/change_theme_button"
-        style="?attr/materialButtonOutlinedStyle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
-        android:text="Сменить тему"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -39,14 +28,15 @@
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Login">
+                android:hint="@string/login">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/login_edit_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="text"
-                    android:maxLength="64" />
+                    android:maxLength="64"
+                    tools:ignore="TextContrastCheck,VisualLintTextFieldSize" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -55,10 +45,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Авторизация"
+                android:paddingVertical="12dp"
+                android:text="@string/authorization"
+                android:textSize="16sp"
                 app:layout_constraintEnd_toEndOf="@+id/login_edit_text"
                 app:layout_constraintStart_toStartOf="@+id/login_edit_text"
-                app:layout_constraintTop_toBottomOf="@+id/login_edit_text" />
+                app:layout_constraintTop_toBottomOf="@+id/login_edit_text"
+                tools:ignore="VisualLintButtonSize" />
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>
