@@ -1,19 +1,18 @@
 <resources>
     <string name="app_name">ClickHic</string>
-    <string name="change_theme">Сменить тему</string>
-    <string name="login">Login</string>
-    <string name="authorization">Авторизация</string>
     <string name="main_frame">Главный экран</string>
     <string name="user_name">Имя пользователя</string>
+    <string name="change_theme">Сменить тему</string>
     <string name="link_on_google_sheets">Ссылка на Google Sheets</string>
-    <string name="click_me">Нажми меня</string>
+    <string name="click_me">Кликни меня</string>
     <string name="settings">Настройки</string>
     <string name="back">Назад</string>
     <string name="default_settings">Параметры по умолчанию</string>
     <string name="web_app_link">Ссылка на Web App Script</string>
     <string name="app_theme">Тема приложения</string>
-    <string name="light_theme">Светлая</string>
-    <string name="dark_theme">Тёмная</string>
-    <string name="system_theme">Системная</string>
     <string name="accept">Применить</string>
+    <string name="change_user">Сменить пользователя</string>
+    <string name="login">Login</string>
+    <string name="authorization">Авторизация</string>
+    <string name="datetime_format">Формат времени и даты</string>
 </resources>

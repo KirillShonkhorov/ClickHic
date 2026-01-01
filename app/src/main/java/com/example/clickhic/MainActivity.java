@@ -3,14 +3,10 @@ package com.example.clickhic;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Base64;
 import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.AppCompatDelegate;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
@@ -18,33 +14,24 @@ import org.json.JSONObject;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 import java.util.Objects;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseActivity {
 
     private GoogleSheetsSender googleSheetsSender;
     private SharedPreferences sharedPreferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        sharedPreferences = getSharedPreferences(SettingsActivity.PREFS_NAME, MODE_PRIVATE);
-        int theme = sharedPreferences.getInt(SettingsActivity.KEY_THEME, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-        AppCompatDelegate.setDefaultNightMode(theme);
-
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Set fullscreen mode
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        WindowInsetsControllerCompat windowInsetsController = new WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView());
-        windowInsetsController.hide(WindowInsetsCompat.Type.systemBars());
-        windowInsetsController.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-
-
         googleSheetsSender = new GoogleSheetsSender();
+        sharedPreferences = getSharedPreferences(SettingsActivity.PREFS_NAME, MODE_PRIVATE);
 
         String login = getIntent().getStringExtra("USER_NAME");
 
@@ -73,6 +60,7 @@ public class MainActivity extends AppCompatActivity {
         clickMeButton.setOnClickListener(v -> {
             try {
                 String sheetlink = Objects.requireNonNull(googleSheetsLink.getText()).toString().trim();
+
                 if (!Patterns.WEB_URL.matcher(sheetlink).matches() || !sheetlink.contains("docs.google.com/spreadsheets")) {
                     googleSheetsLink.setError("Неверная ссылка на Google Sheets");
                     return;
@@ -83,7 +71,9 @@ public class MainActivity extends AppCompatActivity {
                     return;
                 }
 
-                String datetime = new SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.US).format(new Date());
+                String datetimeFormat = sharedPreferences.getString(SettingsActivity.DEFAULT_DATETIME_FORMAT, "");
+                if (datetimeFormat.isEmpty()) { datetimeFormat = "dd.MM.yyyy HH:mm:ss"; }
+                String datetime = new SimpleDateFormat(datetimeFormat, Locale.US).format(new Date());
 
                 String id = generateSha256(login, datetime, sheetlink);
 
@@ -114,7 +104,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private String generateSha256(String login, String datetime, String sheetlink) throws Exception {
-        String input = login + datetime + sheetlink;
+        String input = generateSalt() + login + datetime + sheetlink + generateSalt();
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         byte[] hash = digest.digest(input.getBytes(StandardCharsets.UTF_8));
         StringBuilder hexString = new StringBuilder();
@@ -124,6 +114,12 @@ public class MainActivity extends AppCompatActivity {
             hexString.append(hex);
         }
         return hexString.toString();
+    }
+
+    private String generateSalt(){
+        byte[] salt = new byte[16];
+        new SecureRandom().nextBytes(salt);
+        return Base64.encodeToString(salt, Base64.DEFAULT);
     }
 
     private void showSnackbar(String message) {

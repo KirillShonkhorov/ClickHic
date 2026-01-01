@@ -1,11 +1,8 @@
 package com.example.clickhic;
 
 import androidx.annotation.NonNull;
-
 import org.json.JSONObject;
-
 import java.io.IOException;
-
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.MediaType;
@@ -21,10 +18,10 @@ public class GoogleSheetsSender {
         void onFailure(Exception e);
     }
 
-    private static final MediaType JSON
-            = MediaType.parse("application/json; charset=utf-8");
+    private static final MediaType JSON = MediaType.parse("application/json; charset=utf-8");
 
-    private final OkHttpClient client = new OkHttpClient();
+    // Use a single, shared OkHttpClient instance
+    private static final OkHttpClient client = new OkHttpClient();
 
     public void sendData(String webAppUrl, JSONObject json, SenderCallback callback) {
         if (webAppUrl == null || webAppUrl.isEmpty()) {
@@ -34,6 +31,7 @@ public class GoogleSheetsSender {
             return;
         }
 
+        System.out.println(json.toString());
         RequestBody body = RequestBody.create(json.toString(), JSON);
 
         Request request = new Request.Builder()
